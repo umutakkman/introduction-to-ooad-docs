@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <mxfile host="app.diagrams.net">
-  <diagram name="Processing chain" id="d6936788696">
+  <diagram name="Processing chain" id="d2028564577">
     <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1096" pageHeight="850" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -110,7 +110,7 @@
         <mxCell id="e36" value="" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;endSize=10;" edge="1" parent="1" source="v18" target="v17">
           <mxGeometry relative="1" as="geometry"></mxGeometry>
         </mxCell>
-      </root>
+      <mxCell id="order" value="Order of the chain:&lt;br&gt;1. ParsingHandler&lt;br&gt;2. RequiredElementsHandler&lt;br&gt;3. BenefitHandler&lt;br&gt;4. GenerationHandler" style="shape=note;size=14;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=6;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1"><mxGeometry x="40" y="30" width="200" height="90" as="geometry"/></mxCell></root>
     </mxGraphModel>
   </diagram>
 </mxfile>
