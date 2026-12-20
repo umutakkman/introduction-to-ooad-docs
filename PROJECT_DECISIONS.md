@@ -3,11 +3,12 @@
 Bu doküman, **Automated Gherkin and BDD Test Scenario Generator** projesi için alınan kararları, henüz verilmemiş kararları ve açık soruları takip eder.
 
 Temel referans: [Automated Gherkin and BDD Test Scenario Generator.md](Automated%20Gherkin%20and%20BDD%20Test%20Scenario%20Generator.md)
-Gereksinim dokümanı: [CSE443 - RAD_Template.docx](CSE443%20-%20RAD_Template.docx) (FR-1 – FR-38, NFR-1 – NFR-20)
+Gereksinim dokümanı: [CSE443 - RAD_Template.docx](RAD%20Template/CSE443%20-%20RAD_Template.docx) (FR-1 – FR-38, NFR-1 – NFR-20)
+Tasarım dokümanı: [CSE443 - SDD_Template.docx](SDD%20Template/CSE443%20-%20SDD_Template.docx) (teslim: 2026-12-20 23:59)
 Örnek girdi: [Jira Backlog Örneği.csv](Jira%20Backlog%20%C3%96rne%C4%9Fi.csv)
 
-- Son güncelleme: 2026-10-28
-- Durum etiketleri: **Kesinleşti**, **Kısmen karar verildi**, **Karar bekliyor**
+- Son güncelleme: 2026-12-14
+- Durum etiketleri: **Kesinleşti**, **Kısmen karar verildi**, **Karar bekliyor**, **Onay bekliyor** (toplantıda cevaplanmadı, öneri geçici olarak uygulandı)
 
 ---
 
@@ -16,14 +17,20 @@ Gereksinim dokümanı: [CSE443 - RAD_Template.docx](CSE443%20-%20RAD_Template.do
 | ID | Konu | Karar | Durum |
 |----|------|-------|-------|
 | D-01 | Programlama dili | Java | Kesinleşti |
-| D-02 | Kullanıcı arayüzü | Masaüstü mü web mi, henüz seçilmedi | Karar bekliyor |
-| D-03 | Girdi kaynağı | Jira CSV'de **Issue Type** ve **Summary** sütunları zorunlu, **Issue key** sütunu opsiyonel olarak okunacak. Summary, "As a…" kalıbında ya da EARS kalıbında olabilir | Kısmen karar verildi |
-| D-04 | Yapay zeka entegrasyonu | Üretilen Gherkin'i doğrulamak için opsiyonel bir AI bileşeni (örnek amaçlı). Varsayılan olarak kapalı | Kısmen karar verildi |
-| D-05 | Veri saklama ve kullanıcı sistemi | Gömülü hafif veritabanı, e-posta ve şifre ile login, hash'li şifre, kullanıcı geçmişi | Kısmen karar verildi |
+| D-02 | Kullanıcı arayüzü | Web uygulaması | Kesinleşti |
+| D-03 | Girdi kaynağı | Jira CSV'de **Issue Type** ve **Summary** sütunları zorunlu, **Issue key** opsiyonel. Summary, "As a…" ya da EARS kalıbında olabilir. CSV kütüphanesi ve format tespiti öneri olarak uygulandı | Kısmen karar verildi |
+| D-04 | Yapay zeka entegrasyonu | Üretilen senaryoları doğrulayan opsiyonel AI bileşeni, varsayılan kapalı. Sağlayıcı dışarıdan, ucuz ya da ücretsiz ama kullanım limitli bir API | Kısmen karar verildi |
+| D-05 | Veri saklama ve kullanıcı sistemi | SQLite, ORM (JPA/Hibernate), e-posta ve şifre ile login, tuzlu SHA-256, kullanıcı geçmişi | Kesinleşti (oturum yöntemi onay bekliyor) |
 | D-06 | Spesifikasyon bağlılığı | Referans dokümandaki gereksinimlere ve tasarım kalıplarına sadık kalınacak | Kesinleşti |
 | D-07 | Kalite hedefleri (NFR) | Nonfunctional requirement'lar öğrenci demosu seviyesinde tutulacak | Kesinleşti |
 | D-08 | Feature ve `.feature` dosyası | Her user story için bir Feature, her Feature için bir `.feature` dosyası (bir dosyada yalnızca bir Feature olabilir) | Kesinleşti |
 | D-09 | Use case izlenebilirliği | Her use case bir ya da daha fazla FR'ye bağlanır (ödev şartı). RAD'de 3.4.2 ve Bölüm 6'da tablo olarak verilir | Kesinleşti |
+| D-10 | Framework ve arayüz teknolojisi | Spring Boot, sunucu tarafında Thymeleaf sayfaları | Kesinleşti |
+| D-11 | Çalışma ortamı ve eşzamanlılık | Demo kendi bilgisayarımızda çalışacak. Eşzamanlılık bir hedef değil | Kesinleşti |
+| D-12 | AST ve işleme zinciri | AST için ayrı node sınıfları eklenecek. Zincir adımlarının adları onay bekliyor | Kısmen karar verildi |
+| D-13 | Araçlar | Maven, Java 21, JUnit 5 | Onay bekliyor |
+| D-14 | Kod deposu | Kod için ayrı bir repo açılacak | Kesinleşti |
+| D-15 | Dışa aktarma | Birden fazla `.feature` dosyası tek ZIP, tek dosya doğrudan indirilir | Kesinleşti |
 
 ---
 
@@ -33,19 +40,17 @@ Gereksinim dokümanı: [CSE443 - RAD_Template.docx](CSE443%20-%20RAD_Template.do
 
 - **Karar:** Proje Java ile geliştirilecek (RAD: NFR-11).
 - **Durum:** Kesinleşti.
-- **Etkisi:** Derleme aracı, bağımlılık yönetimi ve test çatısı için Java ekosistemi kullanılacak. Hangi araçların kullanılacağı henüz belirlenmedi (bkz. A-02).
+- **Etkisi:** Derleme aracı, bağımlılık yönetimi ve test çatısı için Java ekosistemi kullanılacak. Araçlar için bkz. D-10 ve D-13.
 
 ---
 
 ### D-02: Kullanıcı Arayüzü
 
-- **Karar:** Henüz verilmedi. Masaüstü uygulama ya da web uygulaması olarak iki seçenek değerlendiriliyor.
-- **Durum:** Karar bekliyor (bkz. A-01).
+- **Karar:** Web uygulaması (2026-12-14). Teknoloji için bkz. D-10.
+- **Durum:** Kesinleşti.
 - **Notlar:**
-  - D-05'teki login ve kullanıcı geçmişi gereksinimi, web uygulamasına doğal bir uyum sağlıyor. Bu bir ipucu, kesin bir gereksinim değil.
-  - Arayüz seçimi, kullanılacak Java çatısını (framework) doğrudan etkiler.
-  - RAD'deki gereksinimler (FR, NFR) arayüzden bağımsız yazıldı. Arayüz seçilince NFR-1'deki "üç kullanıcı eylemi" ve dışa aktarma yöntemi netleştirilecek.
-- **Karar verilince güncellenecek alanlar:** D-02, D-05 içindeki oturum yönetimi, Java çatısı seçimi, RAD 3.4.5 (arayüz taslakları).
+  - RAD'deki gereksinimler (FR, NFR) arayüzden bağımsız yazıldı, değişiklik gerektirmiyor.
+  - RAD 3.4.5'teki arayüz taslaklarının web arayüzüyle uyumlu olup olmadığı kontrol edilmeli.
 
 ---
 
@@ -64,7 +69,9 @@ Gereksinim dokümanı: [CSE443 - RAD_Template.docx](CSE443%20-%20RAD_Template.do
   - Description sütunu ilk sürümde kullanılmaz. User story metni yalnızca Summary'den alınır.
   - Bir story işlenemezse dosyanın geri kalanı işlenmeye devam eder (NFR-3).
 - **İzlenebilirlik (traceability):** Her üretilen senaryo, sistem içinde kaynak user story'ye bağlanır (FR-26). Bu bağlantı, import kaydındaki satıra iç referans olarak tutulur. Böylece Summary tekrar etse ya da Jira'da sonradan değişse bile her import kendi kaydını korur. Issue key, bu iç bağlantıyı dışa aktarılan dosyalara taşımak için kullanılır.
-- **Durum:** Kısmen karar verildi. Sütunlar, CSV biçimi ve işleme kuralları belirlendi. Format tespit yöntemi (A-15) ve çok satırlı alanların ele alınışı (A-13) açık.
+- **CSV okuma:** Apache Commons CSV. Tırnak içindeki çok satırlı alanları doğru okur (onay bekliyor, bkz. A-18).
+- **Format tespiti:** Kalıp eşleştirme. İki kalıba da uymayan Summary "unsupported" olarak raporlanır (onay bekliyor, bkz. A-18).
+- **Durum:** Kısmen karar verildi. Sütunlar, CSV biçimi ve işleme kuralları belirlendi. CSV kütüphanesi ve format tespiti onay bekliyor.
 - **Örnek CSV'den gözlemler** (`Jira Backlog Örneği.csv`):
   - Toplam 16 satır: 3 **Epic** (UI, Shopping Cart, Checkout and Payment) ve 13 **Story** (KAN-10 – KAN-22). Her satırda **Issue key** dolu (KAN-7 – KAN-22).
   - Tüm Story'lerin **Summary** alanı, "As a [role] I want [capability] so that [benefit]." kalıbına yakın. Bununla birlikte 13 Story'nin 2'sinde (KAN-10, KAN-11) "so that" cümlesi yok. Örnekte henüz EARS formatında bir satır yok.
@@ -73,35 +80,41 @@ Gereksinim dokümanı: [CSE443 - RAD_Template.docx](CSE443%20-%20RAD_Template.do
   - Dosyanın sonunda boş bir satır var. Parser bunu hata olarak değil, boş satır olarak ele almalı.
 - **Referans:** Spesifikasyondaki "Requirement Input" ve "Requirement Parsing" bölümleri. Spesifikasyon iki format ister: EARS tabanlı requirement'lar ve standart user story formatı. Jira Summary'leri ikisini de içerebilir.
 - **Olası parser yapısı:** Spesifikasyonun Adapter yaklaşımına uygun olarak her format için ayrı parser ve adapter (spesifikasyondaki örnek adlarla `UserStoryAdapter` ve `EARSRequirementAdapter`). Jira CSV okuma işi bunlardan ayrı tutulur. Bu, D-06 ile uyumlu.
-- **Format ayrımı:** Summary'nin hangi formatta olduğunun nasıl belirleneceği (örneğin "As a" ile başlıyorsa user story, "shall" içeriyorsa EARS) henüz belirlenmedi (bkz. A-15).
+- **Format ayrımı:** Summary'nin hangi formatta olduğunun nasıl belirleneceği (örneğin "As a" ile başlıyorsa user story, "shall" içeriyorsa EARS) için D-03'teki kalıp eşleştirme yöntemi uygulanır.
 
 ---
 
 ### D-04: Yapay Zeka Entegrasyonu
 
 - **Karar:** Projeye küçük bir yapay zeka bileşeni gömülecek. Bu, spesifikasyonun "Extensibility" (3.11) bölümündeki "AI-assisted requirement interpretation" ve "Scenario quality analysis" genişletmelerinden biridir.
-- **Kullanım alanı (örnek):** Üretilen Gherkin senaryolarının içeriğini doğrulamak. Yapay zeka, senaryo üretim hattının **ana parçası değildir**. Üretilen metni kontrol eden isteğe bağlı bir adımdır (FR-37).
-- **Durum:** Kısmen karar verildi. Kullanım alanı bir örnek olarak belirlendi, kesinleşmedi (bkz. A-05). Sağlayıcı seçimi açık (bkz. A-06).
+- **Kullanım alanı:** Üretilen Gherkin senaryolarının içeriğini doğrulamak. Yapay zeka, senaryo üretim hattının **ana parçası değildir**. Üretilen metni kontrol eden isteğe bağlı bir adımdır (FR-37).
+- **Sağlayıcı:** Dışarıdan, ucuz ya da ücretsiz ama kullanım limitli bir API kullanılacak. Hangi sağlayıcı olduğu henüz seçilmedi (bkz. A-06).
+- **Durum:** Kısmen karar verildi. Kullanım alanı ve sağlayıcı türü belli, sağlayıcının kendisi açık.
 - **Tasarım ilkeleri:**
   - AI bileşeni tek bir arayüz (interface) arkasında tutulacak. Böylece model ya da sağlayıcı değiştirilebilir (NFR-16).
   - AI varsayılan yapılandırmada **kapalıdır** (NFR-18). Kapalıyken AI bileşenine hiçbir veri gönderilmez (NFR-20).
   - AI bileşeni kullanılamıyorsa ya da hata verirse üretim AI doğrulaması olmadan tamamlanır ve kullanıcı bilgilendirilir (FR-38).
   - Yapay zeka çıktısı, kural tabanlı doğrulamanın yerine geçmez. Ek bir kalite katmanı olarak çalışır.
+  - Kullanım limiti aşılırsa bu durum "AI kullanılamıyor" gibi ele alınır (FR-38).
+  - API anahtarı repoya konmaz, yerel yapılandırmadan okunur.
+  - Sağlayıcı seçilirken gönderilen verinin nasıl kullanıldığına bakılmalı.
 
 ---
 
 ### D-05: Veri Saklama ve Kullanıcı Sistemi
 
 - **Karar:** Veriler bir veritabanında kalıcı olarak saklanacak. Uygulamaya bir login sistemi eklenecek ve kullanıcıların geçmiş (history) kayıtları takip edilecek (FR-33 – FR-36).
-- **Veritabanı:** Ayrı bir sunucu gerektirmeyen, gömülü, hafif bir ilişkisel veritabanı (NFR-12). Öneri **SQLite**.
-  - Not: "LiteSQL" adıyla bilinen ayrı bir kütüphane de var (C++ tabanlı bir ORM). Java tarafında yaygın olan seçenek SQLite.
+- **Veritabanı:** **SQLite**. Ayrı bir sunucu gerektirmeyen, gömülü ilişkisel veritabanı (NFR-12).
+- **Erişim katmanı:** ORM, JPA/Hibernate. SQLite için Hibernate'in community dialect paketi (`hibernate-community-dialects`) gerekir.
 - **Kullanıcı sistemi:**
   - Kullanıcı e-posta adresi ve şifre ile kayıt olur (FR-1, FR-2).
-  - Şifreler yalnızca hash'li saklanır (NFR-6).
+  - Şifreler yalnızca hash'li saklanır (NFR-6). Algoritma: **SHA-256**, her kullanıcı için rastgele tuz (salt) ile.
+  - Not: Tek turlu SHA-256 hızlı olduğu için kaba kuvvete karşı zayıftır. Daha güvenli seçenek, Java'da hazır gelen PBKDF2-HMAC-SHA256.
+  - Oturum: sunucu tarafında session, tarayıcıda cookie (onay bekliyor, bkz. A-18).
   - Kişisel veri olarak yalnızca e-posta adresi ve şifre hash'i saklanır (NFR-19).
   - Bir kullanıcının geçmişi başka kullanıcıya gösterilmez (FR-36). Geçmiş, uygulama yeniden başlatıldığında korunur (NFR-5).
 - **Saklanacak veriler (spesifikasyondan):** Requirement'lar, requirement formatı, parse edilmiş temsil (AST), üretilen feature'lar, senaryolar ve üretim meta verisi. Requirement ile senaryo arasındaki ilişki açıkça modellenecek. Issue key (varsa) requirement kaydıyla birlikte saklanır.
-- **Durum:** Kısmen karar verildi. Veritabanı türü, kullanıcı geçmişi kapsamı ve kullanıcı sistemi kuralları belirlendi. Oturum yönetimi, hash algoritması ve şema ayrıntıları karar bekliyor (bkz. A-07, A-08).
+- **Durum:** Kesinleşti (oturum yöntemi onay bekliyor). Tablo şeması SDD 3.4'te.
 - **Kapsam notu:** Spesifikasyon, veritabanını basit bir uygulama için "optional", geçmiş tutulacaksa "recommended" olarak tanımlar. Bu proje geçmiş tuttuğu için veritabanı kullanılacak.
 
 ---
@@ -113,6 +126,7 @@ Gereksinim dokümanı: [CSE443 - RAD_Template.docx](CSE443%20-%20RAD_Template.do
   - **Chain of Responsibility:** Doğrulama ve işleme adımları için (Syntax Validator → Tokenizer → Structural Validator → AST Builder → Scenario Builder).
   - **Adapter:** Girdi formatlarını ortak bir `RequirementModel`'e çevirmek için.
   - **Builder:** Karmaşık `GherkinScenario` nesnelerini oluşturmak için.
+  - Yukarıdaki zincir adları proje tanımında örnek olarak verilir. SDD'deki zincir farklı adımlar kullanıyor (bkz. D-12).
 - **Zorunlu katman ayrımı (RAD: NFR-10):** Arayüz, requirement işleme hattı, alan modeli (domain), senaryo üretimi ve Gherkin formatlayıcı birbirinden ayrı tutulacak.
 - **Durum:** Kesinleşti.
 
@@ -138,7 +152,7 @@ Gereksinim dokümanı: [CSE443 - RAD_Template.docx](CSE443%20-%20RAD_Template.do
 - **Gerekçe:** Gherkin referansına göre bir `.feature` dosyasında yalnızca tek bir `Feature` olabilir ("You can only have a single `Feature` in a `.feature` file"). Birden fazla Feature içeren dosyayı standart Gherkin parser'ı reddeder. Bu, SC-2'yi (her dosya parser'dan geçer) doğrudan etkiler.
 - **Etkisi:**
   - Nesne modeli ve Sequence-2 zaten hikâye başına Feature oluşturuyordu, diyagramlarda değişiklik gerekmedi. `UserStory` — `Feature` çokluğu `0..1` olmalı (unsupported ve invalid hikâyelerin Feature'ı yok).
-  - "Tümünü dışa aktar" birden fazla dosya üretir. Dosyaların kullanıcıya nasıl sunulacağı (ZIP ya da klasör) açık (bkz. A-10).
+  - "Tümünü dışa aktar" birden fazla dosya üretir. Birden fazla dosya tek bir ZIP olarak sunulur (bkz. D-15).
   - Issue key etiketi (`@KAN-10`) ve Summary yorum satırı (`# Source: …`) dosya içinde kalır (FR-30, FR-31). Her dosya tek hikâyeye ait olduğu için izlenebilirlik daha net.
   - Epic adı Feature adı olarak kullanılmaz (bkz. Kapsam Dışı). Feature adı hikâyeden türetilir.
 - **Given/When/Then eşlemesi (RAD 3.2.5):** Precondition → Given, trigger (EARS) ya da capability (user story kalıbı) → When, system response ya da capability'nin beklenen sonucu → Then. User story kalıbında açık bir precondition yoktur, Given adımları role ve capability'den türetilir. FR-24 bu yüzden "precondition tanımlıysa **ya da gereksinimden türetilebiliyorsa**" der.
@@ -154,21 +168,61 @@ Gereksinim dokümanı: [CSE443 - RAD_Template.docx](CSE443%20-%20RAD_Template.do
 
 ---
 
+### D-10: Framework ve Arayüz Teknolojisi
+
+- **Karar:** Spring Boot. Ekranlar sunucu tarafında Thymeleaf ile üretilecek, ayrı bir frontend uygulaması olmayacak.
+- **Durum:** Kesinleşti.
+
+---
+
+### D-11: Çalışma Ortamı ve Eşzamanlılık
+
+- **Karar:** Demo için uygulama kendi bilgisayarımızda çalışacak. Eşzamanlılık (concurrency) bir hedef değil. Birden fazla kayıtlı kullanıcı olabilir, ancak aynı anda yoğun kullanım için ek bir mekanizma tasarlanmayacak.
+- **Durum:** Kesinleşti.
+
+---
+
+### D-12: AST ve İşleme Zinciri
+
+- **Karar (AST):** Ayrı syntax-node sınıfları eklenecek: kök `Requirement`, soyut `RequirementNode` ve alt sınıfları `Actor`, `Action`, `Condition`, `Trigger`, `Outcome` (proje tanımı, "Requirement Abstract Syntax Tree"). Ayrı tablo açılmaz, node değerleri `requirements` tablosunun sütunlarında saklanır.
+- **Zincir adımları:** Parsing → RequiredElements → Benefit → Generation. Proje tanımındaki adlar (Syntax Validator → Tokenizer → Structural Validator → AST Builder → Scenario Builder) örnek olarak verildiği için kullanılmadı (onay bekliyor, bkz. A-18).
+- **Durum:** Kısmen karar verildi.
+
+---
+
+### D-13: Araçlar
+
+- **Karar:** Derleme aracı Maven, Java sürümü 21, test aracı JUnit 5.
+- **Durum:** Onay bekliyor (bkz. A-18).
+
+---
+
+### D-14: Kod Deposu
+
+- **Karar:** Kaynak kod için ayrı bir repo açılacak.
+- **Not:** NFR-17, teslim edilen reponun kaynak kodu, dokümantasyonu ve build/çalıştırma talimatlarını içermesini ister. Kod reposuna dokümanlar ya da dokümanların bağlantısı eklenmeli.
+- **Durum:** Kesinleşti.
+
+---
+
+### D-15: Dışa Aktarma
+
+- **Karar:** Birden fazla hikâyenin `.feature` dosyaları tek bir ZIP olarak sunulur, tek hikâyenin dosyası doğrudan indirilir (RAD: FR-29).
+- **Durum:** Kesinleşti.
+
+---
+
 ## 3. Açık Sorular
 
 Bu liste, karar verildikçe ilgili kararlara taşınacak ve buradan kaldırılacaktır. Kaldırılan ID'ler yeniden kullanılmaz.
 
 | ID | Soru | İlgili karar | Öneri |
 |----|------|--------------|-------|
-| A-01 | Masaüstü mü web mi? | D-02 | Login ve geçmiş gereksinimi için web |
-| A-02 | Hangi Java çatısı (framework) ve derleme aracı? (örn. Maven/Gradle, Spring Boot/JavaFX) | D-01, D-02 | A-01'e bağlı |
-| A-05 | AI bileşeninin kullanım amacı kesinleşecek mi? Doğrulama mı, başka bir kullanım mı? | D-04 | Doğrulama (örnekte olduğu gibi) |
-| A-06 | Hangi AI sağlayıcısı kullanılacak? Ağ bağlantısı ve API maliyeti kabul edilebilir mi? | D-04 | Sağlayıcı arayüzün arkasında kalır, seçim ileriye bırakılabilir |
-| A-07 | Oturum yönetimi ve şifre hash algoritması nasıl olacak? | D-05 | Yerleşik bir parola hash algoritması (örn. bcrypt). Oturum yönetimi A-02'ye bağlı |
-| A-08 | Veritabanı erişim katmanı: JDBC mi, ORM mi? | D-05 | A-02'ye bağlı |
-| A-10 | Dışa aktarılan `.feature` dosyaları kullanıcıya nasıl sunulacak? D-08 gereği her user story için ayrı dosya üretilir. Birden fazla dosya tek bir ZIP olarak mı, bir klasöre mi sunulacak? (Web'de indirme, masaüstünde kaydetme penceresi.) Tek bir hikâyenin dosyası doğrudan indirilebilir. Kopyalama ve dışa aktarma FR-28 ve FR-29 ile desteklenecek. | D-02, D-08 | A-01'e bağlı. Web ise "Export all" için ZIP |
-| A-13 | Tırnak içinde yeni satır içeren çok satırlı alanlar nasıl ele alınacak? (Kodlama UTF-8 olarak belirlendi.) | D-03 | Standart CSV kütüphanesi kullan (tırnaklı alanları doğru okur) |
-| A-15 | Summary'nin formatı (user story kalıbı mı EARS mı) nasıl tespit edilecek? | D-03 | Önce kalıp eşleştirme ile tespit et, uymayanı "unsupported" olarak raporla (FR-16) |
+| A-06 | Hangi AI sağlayıcısı kullanılacak? (Dışarıdan, ucuz ya da ücretsiz, limitli olacağı belli.) | D-04 | Sağlayıcı arayüzün arkasında kalır, seçim kodlama aşamasına bırakılabilir |
+| A-17 | Alternatif senaryolar (FR-25) hangi kurallarla çıkarılacak? | D-12 | "If…then", "unless", "only if" gibi ifadeler için kural tabanlı bir liste |
+| A-18 | Cevaplanmayan ve öneri olarak uygulanan maddeler onaylanıyor mu? Sunucu tarafında session ve cookie, Apache Commons CSV, kalıp eşleştirme, mevcut zincir adları, Maven, Java 21, JUnit 5 | D-03, D-05, D-12, D-13 | Onaylanması |
+| A-19 | SDD'deki 12 subsystem, 5 katman, sınıf adları ve design goal sırası onaylanıyor mu? | - | Onaylanması |
+| A-20 | SDD Word ve PDF olarak mı teslim edilecek? Kalan işler (draw.io dışa aktarma, son okuma, push) kimde? | - | İkisi birden |
 
 ---
 
@@ -200,3 +254,4 @@ Bu liste, karar verildikçe ilgili kararlara taşınacak ve buradan kaldırılac
 | 2026-10-26 | D-03 güncellendi: Issue key yoksa kaynak Summary, dışa aktarılan dosyada yorum satırı olarak belirtilecek. A-16 karara bağlandığı için kaldırıldı. |
 | 2026-10-26 | RAD'de 3.2 (FR-1 – FR-38) ve 3.3 (NFR-1 – NFR-20) yazıldığı için karar dokümanı RAD'le hizalandı. D-03'e CSV biçimi (UTF-8) ve işleme kuralları, D-04'e varsayılan kapalı AI, D-05'e kullanıcı sistemi kuralları eklendi. D-07 (kalite hedefleri) eklendi. A-04, A-11, A-12, A-14 karara bağlandığı için kaldırıldı. A-06, A-07, A-10, A-13 daraltıldı. Kapsam dışı listesi genişletildi. |
 | 2026-10-28 | D-08 eklendi: her user story için bir Feature, her Feature için bir `.feature` dosyası (Gherkin'de dosya başına tek Feature). FR-24, FR-29, NFR-15 ve S-5 buna göre değişti, Given/When/Then eşlemesi RAD 3.2.5'e eklendi. A-10 güncellendi (çoklu dosya sunumu). D-09 eklendi: use case → FR izlenebilirlik tabloları (RAD 3.4.2 ve Bölüm 6). |
+| 2026-12-14 | Toplantı kararları işlendi: web (D-02), SQLite, ORM ve SHA-256 (D-05), dışarıdan limitli AI API (D-04). D-10 – D-15 eklendi. A-01, A-02, A-05, A-07, A-08, A-10, A-13, A-15 kaldırıldı (bir kısmı öneri olarak uygulandı, bkz. A-18). A-17 – A-20 eklendi. RAD bağlantısı düzeltildi. |
